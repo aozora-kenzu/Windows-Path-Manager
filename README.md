@@ -64,7 +64,7 @@ Styled after **[Zed.dev](https://zed.dev)** (One Dark & One Light themes) using 
 
 ## Download & Usage
 
-1. Download **`WindowsPathManager.exe`** (standalone) or **`WindowsPathManager-v0.1.0-win-x64-portable.zip`** from [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest).
+1. Download **`WindowsPathManager.exe`** (standalone) or **`WindowsPathManager-v0.1.1-win-x64-portable.zip`** from [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest).
 2. Extract (if using `.zip`) and place `WindowsPathManager.exe` anywhere (USB drive, `C:\AppPath`, Desktop, etc.) and run it — no installation or Administrator privileges required.
 3. Make edits in **User PATH**, inspect changes via **Review & Apply**, and confirm to write `HKCU\Environment\Path` and broadcast `WM_SETTINGCHANGE`.
 

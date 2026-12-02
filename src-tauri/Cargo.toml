@@ -1,6 +1,6 @@
 [package]
 name = "windows-path-manager"
-version = "0.1.0"
+version = "0.1.1"
 description = "Portable Windows User PATH Manager"
 edition = "2021"
 

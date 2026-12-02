@@ -122,6 +122,22 @@ export const App: React.FC = () => {
     api.getAppInfo().then(setAppInfo).catch(() => {});
   }, [loadFromRegistry]);
 
+  // Show the window only after React paints its first frame to prevent a white WebView2 flash.
+  useEffect(() => {
+    const win = getCurrentWindow();
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        win.show().catch(() => {});
+        win.setFocus().catch(() => {});
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, []);
+
   const handleCheckUpdate = useCallback(async () => {
     setCheckingUpdate(true);
     try {
@@ -294,7 +310,7 @@ export const App: React.FC = () => {
         systemCount={systemInfos.length}
         userConflictCount={userConflictCount}
         hasAppUpdate={Boolean(updateResult?.hasUpdate)}
-        appVersion={appInfo?.version ?? "v0.1.0"}
+        appVersion={appInfo?.version ?? "v0.1.1"}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onRefresh={() => {

@@ -46,7 +46,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
     }
   };
 
-  const version = appInfo?.version ?? "v0.1.0";
+  const version = appInfo?.version ?? "v0.1.1";
   const githubRepo =
     appInfo?.githubRepo ?? "https://github.com/aozora-kenzu/Windows-Path-Manager";
   const telegramUrl = appInfo?.telegram ?? "https://t.me/AozoraKZ";
