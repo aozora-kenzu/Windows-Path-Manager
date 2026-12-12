@@ -4,13 +4,24 @@
 
 **Portable Windows User `PATH` Manager (`HKCU\Environment\Path`) — No Administrator Rights Required**
 
-[![Release](https://img.shields.io/github/v/release/aozora-kenzu/Windows-Path-Manager?style=for-the-badge&color=98c379&label=Release)](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/aozora-kenzu/Windows-Path-Manager/total?style=for-the-badge&color=61afef&label=Downloads)](https://github.com/aozora-kenzu/Windows-Path-Manager/releases)
-[![Format](https://img.shields.io/badge/Format-Portable%20.exe%20%2F%20.zip-61afef?style=for-the-badge)](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-56b6c2?style=for-the-badge&logo=windows)](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest)
-[![Privileges](https://img.shields.io/badge/Privileges-Standard%20User%20(No%20UAC)-e5c07b?style=for-the-badge)](https://github.com/aozora-kenzu/Windows-Path-Manager)
-[![Stack](https://img.shields.io/badge/Built%20With-Rust%20%2B%20Tauri%20v2%20%2B%20React-c678dd?style=for-the-badge&logo=tauri)](https://tauri.app/)
-[![License](https://img.shields.io/github/license/aozora-kenzu/Windows-Path-Manager?style=for-the-badge&color=abb2bf)](LICENSE)
+<p>
+  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/releases"><img src="https://badges.botsec.dev/github/v/release/aozora-kenzu/Windows-Path-Manager?logo=github&amp;logoColor=white" alt="Release" /></a>
+  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/commits/main"><img src="https://badges.botsec.dev/github/last-commit/aozora-kenzu/Windows-Path-Manager?logo=github&amp;logoColor=white" alt="Last commit" /></a>
+</p>
+
+<p>
+  <a href="LICENSE"><img src="https://badges.botsec.dev/github/license/aozora-kenzu/Windows-Path-Manager?logo=github&amp;logoColor=white" alt="License" /></a>
+  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/releases"><img src="https://badges.botsec.dev/github/downloads/aozora-kenzu/Windows-Path-Manager/total?logo=github&amp;logoColor=white" alt="Total downloads" /></a>
+  <img src="https://badges.botsec.dev/badge/Windows-10%2F11-0078D4" alt="Windows 10/11" />
+  <a href="https://tauri.app/"><img src="https://badges.botsec.dev/badge/Tauri-v2%20%2B%20Rust-F59E0B?logo=tauri&amp;logoColor=white" alt="Tauri v2 + Rust" /></a>
+  <a href="https://react.dev/"><img src="https://badges.botsec.dev/badge/React-TypeScript-3178C6?logo=react&amp;logoColor=white" alt="React + TypeScript" /></a>
+</p>
+
+<p>
+  <a href="https://t.me/AozoraKZ"><img src="https://badges.botsec.dev/badge/Telegram-2CA5E0?logo=telegram&amp;logoColor=white" alt="Telegram" /></a>
+  <a href="mailto:aozora@botsec.dev"><img src="https://badges.botsec.dev/badge/Email-D14836?logo=gmail&amp;logoColor=white" alt="Email" /></a>
+  <a href="https://botsec.dev"><img src="https://badges.botsec.dev/badge/Website-58a6ff?logo=googlechrome&amp;logoColor=white" alt="Website" /></a>
+</p>
 
 <br />
 
