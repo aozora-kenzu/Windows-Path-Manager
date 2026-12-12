@@ -1,26 +1,29 @@
 <div align="center">
 
-# `>_` WindowsPathManager
+<img src="src-tauri/icons/icon.png" alt="WindowsPathManager Logo" width="96" height="96" />
 
-**Portable Windows User `PATH` Manager (`HKCU\Environment\Path`) — No Administrator Rights Required**
+<h1>WindowsPathManager (v0.1.1)</h1>
+
+<p><strong>Portable Windows User <code>PATH</code> Manager (<code>HKCU\Environment\Path</code>) — No Administrator Rights Required</strong><br />
+Built with <strong>Rust</strong> + <strong>Tauri v2</strong> + <strong>React</strong> + <strong>TypeScript</strong> &middot; Zed.dev One Dark &amp; One Light Themes &middot; IoskeleyMono</p>
 
 <p>
-  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/releases"><img src="https://badges.botsec.dev/github/v/release/aozora-kenzu/Windows-Path-Manager?logo=github&amp;logoColor=white" alt="Release" /></a>
-  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/commits/main"><img src="https://badges.botsec.dev/github/last-commit/aozora-kenzu/Windows-Path-Manager?logo=github&amp;logoColor=white" alt="Last commit" /></a>
+  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/releases"><img src="https://badges.botsec.dev/github/v/release/aozora-kenzu/Windows-Path-Manager?logo=github&logoColor=white" alt="Release" /></a>
+  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/commits/main"><img src="https://badges.botsec.dev/github/last-commit/aozora-kenzu/Windows-Path-Manager?logo=github&logoColor=white" alt="Last commit" /></a>
 </p>
 
 <p>
-  <a href="LICENSE"><img src="https://badges.botsec.dev/github/license/aozora-kenzu/Windows-Path-Manager?logo=github&amp;logoColor=white" alt="License" /></a>
-  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/releases"><img src="https://badges.botsec.dev/github/downloads/aozora-kenzu/Windows-Path-Manager/total?logo=github&amp;logoColor=white" alt="Total downloads" /></a>
+  <a href="LICENSE"><img src="https://badges.botsec.dev/github/license/aozora-kenzu/Windows-Path-Manager?logo=github&logoColor=white" alt="License" /></a>
+  <a href="https://github.com/aozora-kenzu/Windows-Path-Manager/releases"><img src="https://badges.botsec.dev/github/downloads/aozora-kenzu/Windows-Path-Manager/total?logo=github&logoColor=white" alt="Total downloads" /></a>
   <img src="https://badges.botsec.dev/badge/Windows-10%2F11-0078D4" alt="Windows 10/11" />
-  <a href="https://tauri.app/"><img src="https://badges.botsec.dev/badge/Tauri-v2%20%2B%20Rust-F59E0B?logo=tauri&amp;logoColor=white" alt="Tauri v2 + Rust" /></a>
-  <a href="https://react.dev/"><img src="https://badges.botsec.dev/badge/React-TypeScript-3178C6?logo=react&amp;logoColor=white" alt="React + TypeScript" /></a>
+  <a href="https://tauri.app/"><img src="https://badges.botsec.dev/badge/Tauri-v2%20%2B%20Rust-F59E0B?logo=tauri&logoColor=white" alt="Tauri v2 + Rust" /></a>
+  <a href="https://react.dev/"><img src="https://badges.botsec.dev/badge/React-TypeScript-3178C6?logo=react&logoColor=white" alt="React + TypeScript" /></a>
 </p>
 
 <p>
-  <a href="https://t.me/AozoraKZ"><img src="https://badges.botsec.dev/badge/Telegram-2CA5E0?logo=telegram&amp;logoColor=white" alt="Telegram" /></a>
-  <a href="mailto:aozora@botsec.dev"><img src="https://badges.botsec.dev/badge/Email-D14836?logo=gmail&amp;logoColor=white" alt="Email" /></a>
-  <a href="https://botsec.dev"><img src="https://badges.botsec.dev/badge/Website-58a6ff?logo=googlechrome&amp;logoColor=white" alt="Website" /></a>
+  <a href="https://t.me/AozoraKZ"><img src="https://badges.botsec.dev/badge/Telegram-2CA5E0?logo=telegram&logoColor=white" alt="Telegram" /></a>
+  <a href="mailto:aozora@botsec.dev"><img src="https://badges.botsec.dev/badge/Email-D14836?logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://botsec.dev"><img src="https://badges.botsec.dev/badge/Website-58a6ff?logo=googlechrome&logoColor=white" alt="Website" /></a>
 </p>
 
 <br />
@@ -39,7 +42,17 @@ Styled after **[Zed.dev](https://zed.dev)** (One Dark & One Light themes) using 
 
 ---
 
-## Key Features
+## Screenshots
+
+| Cross-Directory Conflict Detector | `where` Precedence Inspector |
+| :---: | :---: |
+| <img src="docs/screenshots/conflicts.png" alt="Cross-Directory Conflict Detection" /> | <img src="docs/screenshots/where-inspector.png" alt="where Precedence Inspector" /> |
+| **Named Snapshots & Auto-Backups** | **About & Portable Self-Updater** |
+| <img src="docs/screenshots/snapshots.png" alt="Snapshots and Auto-Backups" /> | <img src="docs/screenshots/about-modal.png" alt="About Modal and GitHub Self-Updater" /> |
+
+---
+
+## Highlights
 
 - **Full User `PATH` CRUD (No Admin Required)** — Add (via text or native Folder Picker), inline edit, delete, drag-and-drop reorder, or move entries up/down to control resolution precedence.
 - **Read-Only System `PATH` Reference** — View `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment\Path` safely to spot overlaps and understand Windows evaluation order.
@@ -57,32 +70,6 @@ Styled after **[Zed.dev](https://zed.dev)** (One Dark & One Light themes) using 
 
 ---
 
-## Screenshots
-
-### Cross-Directory Conflict Detector
-<img src="docs/screenshots/conflicts.png" alt="Cross-Directory Conflict Detection" width="900" />
-
-### `where` Precedence Inspector
-<img src="docs/screenshots/where-inspector.png" alt="where Precedence Inspector" width="900" />
-
-### Named Snapshots & Auto-Backups
-<img src="docs/screenshots/snapshots.png" alt="Snapshots and Auto-Backups" width="900" />
-
-### About & Portable Self-Updater
-<img src="docs/screenshots/about-modal.png" alt="About Modal and GitHub Self-Updater" width="760" />
-
----
-
-## Download & Usage
-
-1. Download **`WindowsPathManager.exe`** (standalone) or **`WindowsPathManager-v0.1.1-win-x64-portable.zip`** from [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest).
-2. Extract (if using `.zip`) and place `WindowsPathManager.exe` anywhere (USB drive, `C:\AppPath`, Desktop, etc.) and run it — no installation or Administrator privileges required.
-3. Make edits in **User PATH**, inspect changes via **Review & Apply**, and confirm to write `HKCU\Environment\Path` and broadcast `WM_SETTINGCHANGE`.
-
-> **System Requirements:** Windows 10 or Windows 11 (x64) with Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10).
-
----
-
 ## Windows Precedence & Safety Notes
 
 - **How Windows Evaluates `PATH`:** Windows always prepends **System `PATH`** (`HKLM`) before **User `PATH`** (`HKCU`). If a binary exists in System `PATH`, a User `PATH` entry with the same command will be marked **`SHADOWED BY SYSTEM`** in **Conflicts** and **where Inspector**.
@@ -90,13 +77,41 @@ Styled after **[Zed.dev](https://zed.dev)** (One Dark & One Light themes) using 
 
 ---
 
-## Building from Source
+## Portable Setup & Directory Layout
+
+1. Download **`WindowsPathManager.exe`** (standalone) or **`WindowsPathManager-v0.1.1-win-x64-portable.zip`** from [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest).
+2. Extract (if using `.zip`) and place `WindowsPathManager.exe` anywhere (USB drive, `C:\AppPath`, Desktop, etc.) and run it — no installation or Administrator privileges required.
+3. Make edits in **User PATH**, inspect changes via **Review & Apply**, and confirm to write `HKCU\Environment\Path` and broadcast `WM_SETTINGCHANGE`.
+
+> **System Requirements:** Windows 10 or Windows 11 (x64) with Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10).
+
+On first launch, portable data is stored in `./data` beside `WindowsPathManager.exe` (falling back to `%LOCALAPPDATA%\WindowsPathManager\data` if the executable folder is read-only):
+
+```text
+WindowsPathManager/
+├── WindowsPathManager.exe
+└── data/
+    ├── settings.json          # App settings
+    ├── parked.json            # Temporarily parked PATH entries
+    ├── backups/               # Automatic timestamped backups (latest 50)
+    └── snapshots/             # Named snapshots (e.g. Work, Node 26)
+```
+
+---
+
+## Build, Test & Publish from Source
 
 ### Prerequisites
 - [Rust](https://rustup.rs/) (MSVC toolchain on Windows)
 - [Node.js](https://nodejs.org/) (v20+)
 
-### Development & Testing
+### Quick Build (`npm run build:portable`)
+Builds the single portable executable to `src-tauri/target/release/WindowsPathManager.exe`:
+```powershell
+npm run build:portable
+```
+
+### Manual Commands
 ```powershell
 # Install frontend dependencies
 npm install
@@ -111,16 +126,12 @@ npx tsc --noEmit
 npm run tauri dev
 ```
 
-### Build Single Portable `.exe`
-```powershell
-npm run build:portable
-```
-The compiled portable executable is output to:
-`src-tauri/target/release/WindowsPathManager.exe`
+### CI & Automated Releases
+This repository has no CI workflows — releases are published manually via [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases).
 
 ---
 
-## Project Structure
+## Solution Architecture
 
 ```text
 Windows-PATH-Manager/
@@ -147,13 +158,15 @@ Windows-PATH-Manager/
 
 ---
 
-## Author & Support
+## Support & Links
 
 - **Developer:** AKZ Team
 - **Website:** [https://botsec.dev](https://botsec.dev)
 - **Telegram:** [https://t.me/AozoraKZ](https://t.me/AozoraKZ)
 - **Email:** [aozora@botsec.dev](mailto:aozora@botsec.dev)
 - **Repository:** [https://github.com/aozora-kenzu/Windows-Path-Manager](https://github.com/aozora-kenzu/Windows-Path-Manager)
+
+---
 
 ## License
 
