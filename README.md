@@ -160,11 +160,12 @@ Windows-PATH-Manager/
 
 ## Support & Links
 
-- **Developer:** AKZ Team
-- **Website:** [https://botsec.dev](https://botsec.dev)
-- **Telegram:** [https://t.me/AozoraKZ](https://t.me/AozoraKZ)
+- **Developer:** Aozora Kenzu
+- **Organization:** AKZ Team
 - **Email:** [aozora@botsec.dev](mailto:aozora@botsec.dev)
-- **Repository:** [https://github.com/aozora-kenzu/Windows-Path-Manager](https://github.com/aozora-kenzu/Windows-Path-Manager)
+- **Website:** [https://botsec.dev](https://botsec.dev)
+- **Telegram:** [@AozoraKZ](https://t.me/AozoraKZ)
+- **Repository:** [aozora-kenzu/Windows-Path-Manager](https://github.com/aozora-kenzu/Windows-Path-Manager)
 
 ---
 
