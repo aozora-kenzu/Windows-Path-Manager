@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract and validate release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart("v", "V")
+          $content = Get-Content -Raw -Path "CHANGELOG.md"
+          $pattern = "(?ms)^## \[$([regex]::Escape($version))\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)"
+          $match = [regex]::Match($content, $pattern)
+          if (-not $match.Success) {
+            throw "CHANGELOG.md is missing a section for version $version"
+          }
+          $section = $match.Groups[1].Value.Trim()
+          if ([string]::IsNullOrWhiteSpace($section)) {
+            throw "CHANGELOG.md section for version $version is empty"
+          }
+          $firstLine = ($section -split "\r?\n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -First 1).Trim()
+          if ([string]::IsNullOrWhiteSpace($firstLine) -or $firstLine.StartsWith("#")) {
+            throw "CHANGELOG.md section for version $version must start with a 1-line headline (<= 80 chars)"
+          }
+          if ($firstLine.Length -gt 80) {
+            throw "CHANGELOG.md headline for version $version exceeds 80 chars ($($firstLine.Length) chars)"
+          }
+          [System.IO.File]::WriteAllText("RELEASE_NOTES.md", "$section`n", (New-Object System.Text.UTF8Encoding($false)))
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build, test, and package portable release
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v", "V")
+          .\scripts\publish.ps1 -PackageZip -Version $version -NoPause
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "WindowsPathManager - ${{ github.ref_name }}"
+          body_path: RELEASE_NOTES.md
+          generate_release_notes: false
+          files: |
+            dist/win-x64/WindowsPathManager.exe
+            dist/win-x64/WindowsPathManager.exe.sha256
+            dist/win-x64/WindowsPathManager-${{ github.ref_name }}-win-x64-portable.zip
+            dist/win-x64/WindowsPathManager-${{ github.ref_name }}-win-x64-portable.zip.sha256

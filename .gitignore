@@ -13,3 +13,6 @@ data/
 .DS_Store
 Thumbs.db
 *.log
+PLAN.md
+REVIEW.md
+RELEASE_NOTES.md

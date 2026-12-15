@@ -2,7 +2,7 @@
 
 <img src="src-tauri/icons/icon.png" alt="WindowsPathManager Logo" width="96" height="96" />
 
-<h1>WindowsPathManager (v0.1.1)</h1>
+<h1>WindowsPathManager (v0.1.2)</h1>
 
 <p><strong>Portable Windows User <code>PATH</code> Manager (<code>HKCU\Environment\Path</code>) — No Administrator Rights Required</strong><br />
 Built with <strong>Rust</strong> + <strong>Tauri v2</strong> + <strong>React</strong> + <strong>TypeScript</strong> &middot; Zed.dev One Dark &amp; One Light Themes &middot; IoskeleyMono</p>
@@ -73,13 +73,13 @@ Styled after **[Zed.dev](https://zed.dev)** (One Dark & One Light themes) using 
 ## Windows Precedence & Safety Notes
 
 - **How Windows Evaluates `PATH`:** Windows always prepends **System `PATH`** (`HKLM`) before **User `PATH`** (`HKCU`). If a binary exists in System `PATH`, a User `PATH` entry with the same command will be marked **`SHADOWED BY SYSTEM`** in **Conflicts** and **where Inspector**.
-- **Atomic Self-Update:** When updating via **About -> Update & Restart**, the app downloads the new `.exe` to `WindowsPathManager.exe.new`, verifies the minimum binary size and Windows PE (`MZ`) header, renames the running binary to `.old`, moves `.new` into place, launches the updated executable, and deletes `.old` on startup.
+- **Atomic Self-Update:** When updating via **About -> Update & Restart**, the app validates the GitHub repository release URL, verifies the `.sha256` checksum (when published), checks the Windows PE structure (`PE\0\0`, target architecture, sections) and application identity markers, swaps the running binary to `.old`, launches the updated executable, rolls back automatically if launch fails, and deletes `.old` on startup.
 
 ---
 
 ## Portable Setup & Directory Layout
 
-1. Download **`WindowsPathManager.exe`** (standalone) or **`WindowsPathManager-v0.1.1-win-x64-portable.zip`** from [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest).
+1. Download **`WindowsPathManager.exe`** (standalone) or **`WindowsPathManager-v0.1.2-win-x64-portable.zip`** from [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases/latest).
 2. Extract (if using `.zip`) and place `WindowsPathManager.exe` anywhere (USB drive, `C:\AppPath`, Desktop, etc.) and run it — no installation or Administrator privileges required.
 3. Make edits in **User PATH**, inspect changes via **Review & Apply**, and confirm to write `HKCU\Environment\Path` and broadcast `WM_SETTINGCHANGE`.
 
@@ -105,10 +105,10 @@ WindowsPathManager/
 - [Rust](https://rustup.rs/) (MSVC toolchain on Windows)
 - [Node.js](https://nodejs.org/) (v20+)
 
-### Quick Build (`npm run build:portable`)
-Builds the single portable executable to `src-tauri/target/release/WindowsPathManager.exe`:
+### Quick Build (`build.bat`)
+Runs Rust unit tests, frontend type-checks, builds the portable executable, and publishes `dist/win-x64/WindowsPathManager.exe` with its `.sha256` checksum:
 ```powershell
-npm run build:portable
+.\build.bat --no-pause
 ```
 
 ### Manual Commands
@@ -127,7 +127,7 @@ npm run tauri dev
 ```
 
 ### CI & Automated Releases
-This repository has no CI workflows — releases are published manually via [GitHub Releases](https://github.com/aozora-kenzu/Windows-Path-Manager/releases).
+This repository uses GitHub Actions (`.github/workflows/ci.yml` and `.github/workflows/release.yml`) to run CI checks on `main` and automatically publish signed-checksum portable releases (`.exe`, `.exe.sha256`, `-win-x64-portable.zip`, `-win-x64-portable.zip.sha256`) on `v*.*.*` tags using notes extracted from [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -171,4 +171,4 @@ Windows-PATH-Manager/
 
 ## License
 
-Licensed under the [MIT License](LICENSE) — Copyright © 2026 AKZ Team.
+Licensed under the [MIT License](LICENSE) — Copyright © 2026 Aozora Kenzu / AKZ Team.

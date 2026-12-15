@@ -38,6 +38,7 @@ interface UserPathViewProps {
   activePaths: string[];
   parkedEntries: ParkedEntry[];
   userInfos: PathEntryInfo[];
+  isValidationFresh: boolean;
   parkedInfos: PathEntryInfo[];
   diff: DraftDiff;
   canUndo: boolean;
@@ -66,6 +67,7 @@ export const UserPathView: React.FC<UserPathViewProps> = ({
   activePaths,
   parkedEntries,
   userInfos,
+  isValidationFresh,
   parkedInfos,
   diff,
   canUndo,
@@ -256,12 +258,12 @@ export const UserPathView: React.FC<UserPathViewProps> = ({
           <button
             type="button"
             className="btn btn-warn"
-            disabled={cleanableCount === 0}
+            disabled={!isValidationFresh || cleanableCount === 0}
             onClick={onCleanIssues}
-            title="Remove missing directories and exact duplicate entries in User/System PATH"
+            title={isValidationFresh ? "Remove missing directories and exact duplicate entries in User/System PATH" : "Waiting for latest draft validation before cleaning..."}
           >
             <Sparkles size={13} />
-            <span>Clean ({cleanableCount})</span>
+            <span>{isValidationFresh ? `Clean (${cleanableCount})` : "Clean (...)"}</span>
           </button>
 
           <div style={{ width: 1, height: 18, background: "var(--border-subtle)" }} />

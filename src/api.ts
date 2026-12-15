@@ -104,8 +104,8 @@ export const api = {
 
   checkAppUpdate: () => invoke<UpdateCheckResult>("check_app_update"),
 
-  downloadAndApplyUpdate: (downloadUrl: string) =>
-    invoke<void>("download_and_apply_update", { downloadUrl }),
+  downloadAndApplyUpdate: (downloadUrl: string, sha256Url?: string | null, expectedSize?: number | null) =>
+    invoke<void>("download_and_apply_update", { downloadUrl, sha256Url: sha256Url ?? null, expectedSize: expectedSize ?? null }),
 
   openExternalUrl: (url: string) =>
     invoke<void>("open_external_url", { url }),

@@ -39,14 +39,18 @@ export const AboutModal: React.FC<AboutModalProps> = ({
     if (!updateResult?.assetDownloadUrl) return;
     setUpdating(true);
     try {
-      await api.downloadAndApplyUpdate(updateResult.assetDownloadUrl);
+      await api.downloadAndApplyUpdate(
+        updateResult.assetDownloadUrl,
+        updateResult.assetSha256Url,
+        updateResult.assetSize
+      );
     } catch (err) {
       onNotify(String(err), true);
       setUpdating(false);
     }
   };
 
-  const version = appInfo?.version ?? "v0.1.1";
+  const version = appInfo?.version ?? "v0.1.2";
   const githubRepo =
     appInfo?.githubRepo ?? "https://github.com/aozora-kenzu/Windows-Path-Manager";
   const telegramUrl = appInfo?.telegram ?? "https://t.me/AozoraKZ";
@@ -176,7 +180,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({
               </span>
 
               <span className="about-meta-label">Developer</span>
-              <span className="about-meta-value">{appInfo?.developer ?? "AKZ Team"}</span>
+              <span className="about-meta-value">{appInfo?.developer ?? "Aozora Kenzu"}</span>
+
+              <span className="about-meta-label">Organization</span>
+              <span className="about-meta-value">{appInfo?.organization ?? "AKZ Team"}</span>
 
               <span className="about-meta-label">Email</span>
               <button
@@ -216,7 +223,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({
 
               <span className="about-meta-label">License</span>
               <span className="about-meta-value">
-                {appInfo?.license ?? "MIT License (Copyright © 2026 AKZ Team)"}
+                {appInfo?.license ?? "MIT License (Copyright © 2026 Aozora Kenzu / AKZ Team)"}
               </span>
 
               <span className="about-meta-label">Built With</span>

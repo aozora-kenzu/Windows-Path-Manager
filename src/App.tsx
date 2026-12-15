@@ -60,6 +60,7 @@ export const App: React.FC = () => {
   const {
     draft,
     validation,
+    isValidationFresh,
     diff,
     canUndo,
     canRedo,
@@ -310,7 +311,7 @@ export const App: React.FC = () => {
         systemCount={systemInfos.length}
         userConflictCount={userConflictCount}
         hasAppUpdate={Boolean(updateResult?.hasUpdate)}
-        appVersion={appInfo?.version ?? "v0.1.1"}
+        appVersion={appInfo?.version ?? "v0.1.2"}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onRefresh={() => {
@@ -337,6 +338,7 @@ export const App: React.FC = () => {
             activePaths={draft.activePaths}
             parkedEntries={draft.parkedEntries}
             userInfos={userInfos}
+            isValidationFresh={isValidationFresh}
             parkedInfos={parkedInfos}
             diff={diff}
             canUndo={canUndo}

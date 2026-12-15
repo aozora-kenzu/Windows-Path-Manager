@@ -127,7 +127,16 @@ impl StorageManager {
 
     pub fn save_parked(&self, parked: &[ParkedEntry]) -> Result<(), String> {
         let json = serde_json::to_string_pretty(parked).map_err(|e| e.to_string())?;
-        fs::write(self.parked_path(), json).map_err(|e| e.to_string())
+        let target = self.parked_path();
+        let temp = self
+            .base_dir
+            .join(format!("parked.json.{}.tmp", std::process::id()));
+        fs::write(&temp, &json).map_err(|e| format!("Failed to stage parked.json: {}", e))?;
+        if let Err(err) = fs::rename(&temp, &target) {
+            let _ = fs::remove_file(&temp);
+            return Err(format!("Failed to commit parked.json: {}", err));
+        }
+        Ok(())
     }
 
     /// Reconcile parked entries if they were re-added externally to HKCU\Environment\Path.

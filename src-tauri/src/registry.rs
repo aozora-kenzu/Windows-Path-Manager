@@ -3,7 +3,9 @@ use windows_sys::Win32::System::Environment::ExpandEnvironmentStringsW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     SendMessageTimeoutW, HWND_BROADCAST, SMTO_ABORTIFHUNG, WM_SETTINGCHANGE,
 };
-use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, REG_EXPAND_SZ, REG_SZ};
+use winreg::enums::{
+    HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_SET_VALUE, REG_EXPAND_SZ, REG_SZ,
+};
 use winreg::{RegKey, RegValue};
 
 use crate::models::RegValueKind;
@@ -110,15 +112,14 @@ pub fn resolve_write_reg_kind(entries: &[String], prefer_expand_sz: bool) -> Reg
     }
 }
 
-/// Write User PATH to HKCU\Environment\Path.
-pub fn write_user_path(entries: &[String], prefer_expand_sz: bool) -> Result<RegValueKind, String> {
+/// Write User PATH to HKCU\Environment\Path using an explicit Registry value kind.
+pub fn write_user_path_with_kind(entries: &[String], kind: RegValueKind) -> Result<(), String> {
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
     let (env_key, _) = hkcu
         .create_subkey(USER_ENV_SUBKEY)
         .map_err(|e| format!("Failed to open HKCU\\Environment for writing: {}", e))?;
 
     let joined = entries.join(";");
-    let kind = resolve_write_reg_kind(entries, prefer_expand_sz);
     let vtype = match kind {
         RegValueKind::ExpandSz | RegValueKind::Missing => REG_EXPAND_SZ,
         RegValueKind::Sz => REG_SZ,
@@ -133,7 +134,42 @@ pub fn write_user_path(entries: &[String], prefer_expand_sz: bool) -> Result<Reg
         .set_raw_value("Path", &reg_val)
         .map_err(|e| format!("Failed to write HKCU\\Environment\\Path: {}", e))?;
 
+    Ok(())
+}
+
+/// Write User PATH to HKCU\Environment\Path.
+pub fn write_user_path(entries: &[String], prefer_expand_sz: bool) -> Result<RegValueKind, String> {
+    let kind = resolve_write_reg_kind(entries, prefer_expand_sz);
+    write_user_path_with_kind(entries, kind)?;
     Ok(kind)
+}
+
+/// Restore User PATH to a prior snapshot, deleting the Path value if it was originally missing.
+pub fn restore_user_path(entries: &[String], original_kind: RegValueKind) -> Result<(), String> {
+    if original_kind == RegValueKind::Missing {
+        let hkcu = RegKey::predef(HKEY_CURRENT_USER);
+        let env_key = match hkcu.open_subkey_with_flags(USER_ENV_SUBKEY, KEY_READ | KEY_SET_VALUE) {
+            Ok(k) => k,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(()),
+            Err(e) => {
+                return Err(format!(
+                    "Failed to open HKCU\\Environment for rollback: {}",
+                    e
+                ))
+            }
+        };
+
+        return match env_key.delete_value("Path") {
+            Ok(()) => Ok(()),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(format!(
+                "Failed to remove HKCU\\Environment\\Path during rollback: {}",
+                e
+            )),
+        };
+    }
+
+    write_user_path_with_kind(entries, original_kind)
 }
 
 /// Broadcast WM_SETTINGCHANGE ("Environment") so new Explorer/terminal processes pick up changes.

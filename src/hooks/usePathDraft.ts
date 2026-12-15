@@ -10,6 +10,23 @@ import type {
 
 const MAX_HISTORY = 80;
 
+interface BoundValidation {
+  key: string;
+  result: ValidationResult;
+}
+
+function buildValidationKey(
+  activePaths: string[],
+  parkedEntries: ParkedEntry[],
+  systemPaths: string[]
+): string {
+  return JSON.stringify([
+    activePaths,
+    parkedEntries.map((p) => p.raw),
+    systemPaths,
+  ]);
+}
+
 function cloneDraft(d: DraftState): DraftState {
   return {
     activePaths: [...d.activePaths],
@@ -100,7 +117,22 @@ export function usePathDraft(
   });
   const [undoStack, setUndoStack] = useState<DraftState[]>([]);
   const [redoStack, setRedoStack] = useState<DraftState[]>([]);
-  const [validation, setValidation] = useState<ValidationResult | null>(initialValidation);
+  const [boundValidation, setBoundValidation] = useState<BoundValidation | null>(() =>
+    initialValidation
+      ? {
+          key: buildValidationKey([], [], systemPaths),
+          result: initialValidation,
+        }
+      : null
+  );
+
+  const draftKey = useMemo(
+    () => buildValidationKey(draft.activePaths, draft.parkedEntries, systemPaths),
+    [draft, systemPaths]
+  );
+
+  const isValidationFresh = boundValidation !== null && boundValidation.key === draftKey;
+  const validation = boundValidation?.result ?? null;
 
   const resetFromCommitted = useCallback(
     (
@@ -112,11 +144,15 @@ export function usePathDraft(
         activePaths: [...activePaths],
         parkedEntries: parkedEntries.map((p) => ({ ...p })),
       };
+      const valSystemPaths = val.systemEntries.map((e) => e.raw);
       setBaseline(cloneDraft(next));
       setDraft(cloneDraft(next));
       setUndoStack([]);
       setRedoStack([]);
-      setValidation(val);
+      setBoundValidation({
+        key: buildValidationKey(next.activePaths, next.parkedEntries, valSystemPaths),
+        result: val,
+      });
     },
     []
   );
@@ -162,9 +198,13 @@ export function usePathDraft(
     commitEdit(() => cloneDraft(baseline));
   }, [baseline, commitEdit]);
 
-  // Debounced validation whenever draft or systemPaths changes
+  // Debounced validation bound to the exact draftKey that produced it
   useEffect(() => {
+    if (boundValidation?.key === draftKey) {
+      return;
+    }
     let cancelled = false;
+    const expectedKey = draftKey;
     const handle = window.setTimeout(async () => {
       try {
         const res = await api.validateDraft(
@@ -173,7 +213,7 @@ export function usePathDraft(
           systemPaths
         );
         if (!cancelled) {
-          setValidation(res);
+          setBoundValidation({ key: expectedKey, result: res });
         }
       } catch {
         // Ignore transient validation errors in preview
@@ -183,7 +223,7 @@ export function usePathDraft(
       cancelled = true;
       window.clearTimeout(handle);
     };
-  }, [draft, systemPaths]);
+  }, [draft, systemPaths, draftKey, boundValidation?.key]);
 
   const diff = useMemo(() => computeDiff(baseline, draft), [baseline, draft]);
 
@@ -308,14 +348,18 @@ export function usePathDraft(
   );
 
   const cleanIssues = useCallback(() => {
-    if (!validation) return 0;
+    if (!boundValidation || boundValidation.key !== draftKey) return 0;
+    const freshValidation = boundValidation.result;
     let removedCount = 0;
     commitEdit((d) => {
+      if (buildValidationKey(d.activePaths, d.parkedEntries, systemPaths) !== boundValidation.key) {
+        return d;
+      }
       const nextActive: string[] = [];
       d.activePaths.forEach((raw, idx) => {
-        const info = validation.userEntries[idx];
+        const info = freshValidation.userEntries[idx];
         const trimmed = raw.trim().replace(/^"+|"+$/g, "").trim();
-        if (!info) {
+        if (!info || info.raw !== raw) {
           if (trimmed) nextActive.push(trimmed);
           return;
         }
@@ -328,7 +372,7 @@ export function usePathDraft(
       return { ...d, activePaths: nextActive };
     });
     return removedCount;
-  }, [commitEdit, validation]);
+  }, [boundValidation, commitEdit, draftKey, systemPaths]);
 
   const applyImported = useCallback(
     (
@@ -371,6 +415,7 @@ export function usePathDraft(
     baseline,
     draft,
     validation,
+    isValidationFresh,
     diff,
     canUndo: undoStack.length > 0,
     canRedo: redoStack.length > 0,

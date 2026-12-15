@@ -157,6 +157,7 @@ export interface AppInfo {
   name: string;
   version: string;
   developer: string;
+  organization: string;
   email: string;
   website: string;
   telegram: string;
@@ -175,6 +176,7 @@ export interface UpdateCheckResult {
   releaseNotes: string;
   assetName: string | null;
   assetDownloadUrl: string | null;
+  assetSha256Url: string | null;
   assetSize: number | null;
   checkedAt: string;
   statusMessage: string;
